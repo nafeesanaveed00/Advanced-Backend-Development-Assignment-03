@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ book.title }}</h1>
+<dl>
+    <dt>Book ID</dt><dd>{{ book.id }}</dd>
+    <dt>Author</dt><dd>{{ book.author }}</dd>
+    <dt>ISBN</dt><dd>{{ book.isbn }}</dd>
+    <dt>Price</dt><dd>{{ book.price }}</dd>
+    <dt>Published Date</dt><dd>{{ book.published_date }}</dd>
+    <dt>Stock</dt><dd>{{ book.stock }}</dd>
+    <dt>Description</dt><dd>{{ book.description|default:"-" }}</dd>
+</dl>
+<p class="actions">
+    <a class="button" href="{% url 'books:book_update' book.id %}">Update</a>
+    <a class="button danger" href="{% url 'books:book_delete' book.id %}">Delete</a>
+    <a href="{% url 'books:book_list' %}">Back to all books</a>
+</p>
+{% endblock %}

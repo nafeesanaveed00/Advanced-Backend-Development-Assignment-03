@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Update {{ book.title }}{% endblock %}
+
+{% block content %}
+<h1>Update Book</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <p class="actions">
+        <button type="submit">Save Changes</button>
+        <a href="{% url 'books:book_detail' book.id %}">Cancel</a>
+    </p>
+</form>
+{% endblock %}
